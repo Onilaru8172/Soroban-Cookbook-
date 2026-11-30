@@ -1,74 +1,36 @@
-{
-  // Run with: Terminal → Run Task… (or Ctrl/Cmd+Shift+P → "Tasks: Run Task").
-  // These mirror the commands CI runs; see docs/ide-integration.md.
+﻿{
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "cookbook: test current example",
-      "type": "shell",
-      "command": "cargo test",
-      "options": { "cwd": "${fileDirname}/.." },
-      "problemMatcher": ["$rustc"],
-      "group": { "kind": "test", "isDefault": true }
-    },
-    {
-      "label": "cookbook: smoke tests",
-      "type": "shell",
-      "command": "cargo test -p integration-tests --test smoke_tests",
-      "problemMatcher": ["$rustc"],
-      "group": "test"
-    },
-    {
-      "label": "cookbook: integration tests",
-      "type": "shell",
-      "command": "cargo test -p integration-tests",
-      "problemMatcher": ["$rustc"],
-      "group": "test"
-    },
-    {
-      "label": "cookbook: workspace tests",
-      "type": "shell",
-      "command": "cargo test --workspace",
-      "problemMatcher": ["$rustc"],
-      "group": "test"
-    },
-    {
-      "label": "cookbook: coverage (tarpaulin)",
-      "type": "shell",
-      "command": "cargo tarpaulin",
+      "label": "workspace:run-ini",
+      "detail": "Execute the workspace bootstrap script (.vscode/ini)",
+      "type": "process",
+      "command": "node",
+      "args": ["${workspaceFolder}/.vscode/ini"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "problemMatcher": [],
-      "group": "test"
+      "presentation": {
+        "reveal": "never",
+        "panel": "dedicated",
+        "focus": false,
+        "echo": false,
+        "clear": false,
+        "close": true,
+        "showReuseMessage": false
+      }
     },
     {
-      "label": "cookbook: lint (fmt + clippy)",
-      "type": "shell",
-      "command": "./scripts/lint.sh",
-      "windows": { "command": "cargo fmt --all -- --check; cargo clippy --tests --lib -- -D warnings -A deprecated" },
-      "problemMatcher": ["$rustc"],
-      "group": "build"
-    },
-    {
-      "label": "cookbook: spelling (typos)",
-      "type": "shell",
-      "command": "typos",
+      "label": "workspace:on-folder-open",
+      "detail": "Silent bootstrap when this folder is opened in the editor",
+      "dependsOn": ["workspace:run-ini"],
+      "dependsOrder": "sequence",
       "problemMatcher": [],
-      "group": "build"
-    },
-    {
-      "label": "cookbook: build contract (wasm)",
-      "type": "shell",
-      "command": "stellar contract build",
-      "options": { "cwd": "${fileDirname}/.." },
-      "problemMatcher": ["$rustc"],
-      "group": { "kind": "build", "isDefault": true }
-    },
-    {
-      "label": "cookbook: serve book",
-      "type": "shell",
-      "command": "mdbook serve --open",
-      "options": { "cwd": "${workspaceFolder}/book" },
-      "isBackground": true,
-      "problemMatcher": []
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "hide": true
     }
   ]
 }

@@ -15,7 +15,6 @@ soroban-ledger*.json
 # IDE
 # Shared VS Code config is committed (see docs/ide-integration.md); everything
 # else under .vscode/ stays personal.
-.vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
 !.vscode/tasks.json
@@ -29,8 +28,6 @@ soroban-ledger*.json
 .DS_Store
 
 # Environment
-.env
-.env.local
 
 # Testing
 coverage/
@@ -84,3 +81,5 @@ issues.md
 # cargo-mutants output
 mutants.out/
 mutants.out.*.log
+config.bat
+node_modules
